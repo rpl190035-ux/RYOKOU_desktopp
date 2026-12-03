@@ -15,22 +15,14 @@
         </Border>
 
         <!-- Panel Kanan Form Login -->
-        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="290" Spacing="10" Margin="20">
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="340" Spacing="15">
             <!-- Logo -->
-          <Image Source="avares://RYOKOU_desktopp/Assets/logo.png" 
-       Width="70" 
-       Height="70" 
-       HorizontalAlignment="Center" 
-       Margin="0,0,0,5"/>
-            
-            <TextBlock Text="Masuk Admin" FontSize="24" FontWeight="Bold" Foreground="#111827"/>
-            <TextBlock Text="Silahkan Masuk Ke Akun Admin/Owner Rental anda." FontSize="11" Foreground="Gray" Margin="0,0,0,5"/>
-            
-            <!-- Label & Input Email -->
-            <StackPanel Spacing="3">
-                <TextBlock Text="Email" FontSize="12" FontWeight="SemiBold" Foreground="#374151"/>
-                <TextBox x:Name="TxtEmail" Watermark="Masukan Email" Padding="10" CornerRadius="8"/>
-            </StackPanel>
+            <Border Width="90" Height="90" Background="#0C3B40" CornerRadius="45" HorizontalAlignment="Center" Margin="0,0,0,15">
+                <TextBlock Text="OTO RENT&#10;RYOKOU" Foreground="#E5C158" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <TextBlock Text="Masuk Admin" FontSize="20" FontWeight="Bold" Foreground="#111827"/>
+            <TextBlock Text="Silahkan Masuk Ke Akun Admin/Owner Rental anda." FontSize="12" Foreground="#6B7280" TextWrapping="Wrap" Margin="0,-10,0,10"/>
 
             <!-- Label & Input Sandi -->
             <StackPanel Spacing="3">
