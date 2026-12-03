@@ -4,33 +4,37 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="RYOKOU_desktopp.Views.DashboardView">
-    <StackPanel Spacing="20">
+    
+    <!-- Halaman utama dibungkus ScrollViewer keseluruhan -->
+    <ScrollViewer Padding="25">
+        <StackPanel Spacing="20">
+            
             <!-- 4 Kartu Statistik Atas -->
             <UniformGrid Columns="4" ColumnSpacing="15">
                 <Border Background="#0C3B40" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="🏍️ Total Unit Motor" Foreground="White" FontSize="13"/>
+                        <TextBlock Text=" Total Unit Motor" Foreground="White" FontSize="13"/>
                         <TextBlock Text="13" Foreground="White" FontSize="28" FontWeight="Bold"/>
                         <TextBlock Text="Unit Tersedia 6" Foreground="#9CA3AF" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Background="#0C3B40" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="✔️ Status Unit" Foreground="White" FontSize="13"/>
+                        <TextBlock Text=" Status Unit" Foreground="White" FontSize="13"/>
                         <TextBlock Text="6 / 4 / 3" Foreground="White" FontSize="28" FontWeight="Bold"/>
                         <TextBlock Text="Tersedia 6 | Disewa 4 | Servis 3" Foreground="#9CA3AF" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Background="#0C3B40" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="📋 Transaksi Aktif" Foreground="White" FontSize="13"/>
+                        <TextBlock Text=" Transaksi Aktif" Foreground="White" FontSize="13"/>
                         <TextBlock Text="4" Foreground="White" FontSize="28" FontWeight="Bold"/>
                         <TextBlock Text="Sedang disewa" Foreground="#9CA3AF" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Background="#0C3B40" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="💲 Total Pendapatan" Foreground="White" FontSize="13"/>
+                        <TextBlock Text=" Total Pendapatan" Foreground="White" FontSize="13"/>
                         <TextBlock Text="Rp 2.450.000" Foreground="White" FontSize="24" FontWeight="Bold"/>
                         <TextBlock Text="Hari ini" Foreground="#9CA3AF" FontSize="11"/>
                     </StackPanel>
@@ -65,46 +69,84 @@
                 </Border>
             </Grid>
 
-            <!-- Tabel Transaksi Terbaru & Aktivitas Hari Ini -->
+            <!-- Bagian Bawah: Tabel Transaksi & Aktivitas Hari Ini (Background #0C3B40 Senada) -->
             <Grid ColumnDefinitions="2*, 1*" ColumnSpacing="15">
-                <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="20">
+                
+                <!-- Tabel Transaksi dengan ScrollViewer Mandiri -->
+                <Border Grid.Column="0" Background="#0C3B40" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="10">
-                        <TextBlock Text="Transaksi Terbaru" FontWeight="Bold" Foreground="#0C3B40"/>
-                        <Grid ColumnDefinitions="40, 1.5*, 1.5*, 1.2*, 1*, 80, 100" Background="#F3F4F6" Margin="10">
-                            <TextBlock Grid.Column="0" Text="No" FontWeight="Bold" FontSize="12"/>
-                            <TextBlock Grid.Column="1" Text="Nama Penyewa" FontWeight="Bold" FontSize="12"/>
-                            <TextBlock Grid.Column="2" Text="Jenis Motor" FontWeight="Bold" FontSize="12"/>
-                            <TextBlock Grid.Column="3" Text="Tanggal" FontWeight="Bold" FontSize="12"/>
-                            <TextBlock Grid.Column="4" Text="Plat" FontWeight="Bold" FontSize="12"/>
-                            <TextBlock Grid.Column="5" Text="Status" FontWeight="Bold" FontSize="12"/>
-                            <TextBlock Grid.Column="6" Text="Total" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Text="Transaksi" FontWeight="Bold" Foreground="White" FontSize="15"/>
+                        
+                        <!-- Bungkus Grid dengan Border agar bisa memakai Padding -->
+                    <Border Background="#114A50" CornerRadius="6" Margin="10,0" Padding="10,8">
+                        <Grid ColumnDefinitions="40, 1.5*, 1.5*, 1.2*, 1*, 80, 100">
+                            <TextBlock Grid.Column="0" Text="No" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                            <TextBlock Grid.Column="1" Text="Nama Penyewa" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                            <TextBlock Grid.Column="2" Text="Jenis Motor" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                            <TextBlock Grid.Column="3" Text="Tanggal" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                            <TextBlock Grid.Column="4" Text="Plat" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                            <TextBlock Grid.Column="5" Text="Status" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                            <TextBlock Grid.Column="6" Text="Total" FontWeight="Bold" FontSize="12" Foreground="White"/>
                         </Grid>
-                        <!-- Contoh Baris Data -->
-                        <Grid ColumnDefinitions="40, 1.5*, 1.5*, 1.2*, 1*, 80, 100" Margin="10">
-                            <TextBlock Grid.Column="0" Text="1" FontSize="12"/>
-                            <TextBlock Grid.Column="1" Text="Valentina Alessandra" FontSize="12"/>
-                            <TextBlock Grid.Column="2" Text="Honda Beat Deluxe" FontSize="12"/>
-                            <TextBlock Grid.Column="3" Text="18 Okt 2026" FontSize="12"/>
-                            <TextBlock Grid.Column="4" Text="N 1234 xxx" FontSize="12"/>
-                            <Border Grid.Column="5" Background="#D1FAE5" CornerRadius="4" Padding="4,2" HorizontalAlignment="Left"><TextBlock Text="Aktif" Foreground="#065F46" FontSize="11"/></Border>
-                            <TextBlock Grid.Column="6" Text="Rp 83.000" FontSize="12"/>
-                        </Grid>
+                    </Border>
+
+                        <!-- Area Scroll untuk Tabel Transaksi (Mendukung hingga banyak data/10 transaksi) -->
+                        <ScrollViewer Height="180">
+                            <StackPanel Spacing="5">
+                                <Grid ColumnDefinitions="40, 1.5*, 1.5*, 1.2*, 1*, 80, 100" Margin="10">
+                                    <TextBlock Grid.Column="0" Text="1" FontSize="12" Foreground="White"/>
+                                    <TextBlock Grid.Column="1" Text="Valentina Alessandra" FontSize="12" Foreground="White"/>
+                                    <TextBlock Grid.Column="2" Text="Honda Beat" FontSize="12" Foreground="White"/>
+                                    <TextBlock Grid.Column="3" Text="18 Okt 2026" FontSize="12" Foreground="White"/>
+                                    <TextBlock Grid.Column="4" Text="N 1234 XX" FontSize="12" Foreground="White"/>
+                                    <Border Grid.Column="5" Background="#E8F5E9" CornerRadius="4" Padding="4,2" HorizontalAlignment="Left"><TextBlock Text="Aktif" Foreground="#2E7D32" FontSize="11"/></Border>
+                                    <TextBlock Grid.Column="6" Text="Rp 83.000" FontSize="12" Foreground="White"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="40, 1.5*, 1.5*, 1.2*, 1*, 80, 100" Margin="10">
+                                    <TextBlock Grid.Column="0" Text="2" FontSize="12" Foreground="White"/>
+                                    <TextBlock Grid.Column="1" Text="Tito Nando" FontSize="12" Foreground="White"/>
+                                    <TextBlock Grid.Column="2" Text="Honda Vario" FontSize="12" Foreground="White"/>
+                                    <TextBlock Grid.Column="3" Text="19 Okt 2026" FontSize="12" Foreground="White"/>
+                                    <TextBlock Grid.Column="4" Text="N 5678 YY" FontSize="12" Foreground="White"/>
+                                    <Border Grid.Column="5" Background="#E8F5E9" CornerRadius="4" Padding="4,2" HorizontalAlignment="Left"><TextBlock Text="Aktif" Foreground="#2E7D32" FontSize="11"/></Border>
+                                    <TextBlock Grid.Column="6" Text="Rp 100.000" FontSize="12" Foreground="White"/>
+                                </Grid>
+                                <!-- Anda bisa menambahkan baris transaksi lainnya di sini -->
+                            </StackPanel>
+                        </ScrollViewer>
                     </StackPanel>
                 </Border>
 
-                <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="20">
+                <!-- Aktivitas Hari Ini dengan ScrollViewer Mandiri -->
+                <Border Grid.Column="1" Background="#0C3B40" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Aktivitas Hari Ini" FontWeight="Bold" FontSize="16"/>
-                        <DockPanel>
-                            <TextBlock Text="07.30" FontWeight="Bold" Width="50" VerticalAlignment="Center"/>
-                            <Button DockPanel.Dock="Right" Content="Selesai" Background="#0C3B40" Foreground="White" FontSize="11" Padding="10,4"/>
-                            <StackPanel>
-                                <TextBlock Text="Riki Wijaya" FontWeight="SemiBold" FontSize="12"/>
-                                <TextBlock Text="Honda Beat • N 1234 XX" Foreground="Gray" FontSize="11"/>
+                        <TextBlock Text="Aktivitas Hari Ini" FontWeight="Bold" FontSize="15" Foreground="White"/>
+                        
+                        <ScrollViewer Height="210">
+                            <StackPanel Spacing="10">
+                                <DockPanel>
+                                    <TextBlock Text="07.30" FontWeight="Bold" Width="50" VerticalAlignment="Center" Foreground="White"/>
+                                    <Button DockPanel.Dock="Right" Content="Selesai" Background="#164E54" Foreground="White" FontSize="11" Padding="10,4"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Riki Wijaya" FontWeight="SemiBold" FontSize="12" Foreground="White"/>
+                                        <TextBlock Text="Honda Beat • N 1234 XX" Foreground="#9CA3AF" FontSize="11"/>
+                                    </StackPanel>
+                                </DockPanel>
+                                <Separator Background="#164E54"/>
+                                <DockPanel>
+                                    <TextBlock Text="09.15" FontWeight="Bold" Width="50" VerticalAlignment="Center" Foreground="White"/>
+                                    <Button DockPanel.Dock="Right" Content="Selesai" Background="#164E54" Foreground="White" FontSize="11" Padding="10,4"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Siti Aminah" FontWeight="SemiBold" FontSize="12" Foreground="White"/>
+                                        <TextBlock Text="Honda Scoopy • N 4321 ZZ" Foreground="#9CA3AF" FontSize="11"/>
+                                    </StackPanel>
+                                </DockPanel>
                             </StackPanel>
-                        </DockPanel>
+                        </ScrollViewer>
                     </StackPanel>
                 </Border>
+
             </Grid>
         </StackPanel>
+    </ScrollViewer>
 </UserControl>

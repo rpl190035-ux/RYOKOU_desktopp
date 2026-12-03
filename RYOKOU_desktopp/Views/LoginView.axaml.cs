@@ -1,24 +1,29 @@
-using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace RYOKOU_desktopp.Views
+namespace RYOKOU_desktopp.Views;
+
+public partial class LoginView : UserControl
 {
-    public partial class LoginView : UserControl
+    public LoginView()
     {
-        public event EventHandler? LoginSuccess;
+        InitializeComponent();
+    }
 
-        public LoginView() => InitializeComponent();
-
-        private void ShowPass_Changed(object? sender, RoutedEventArgs e)
+    private void ShowPassword_Checked(object? sender, RoutedEventArgs e)
+    {
+        var checkBox = sender as CheckBox;
+        if (TxtPassword != null)
         {
-            if (sender is CheckBox cb)
-                TxtPassword.PasswordChar = cb.IsChecked == true ? '\0' : '•';
+            TxtPassword.PasswordChar = (checkBox?.IsChecked == true) ? '\0' : '*';
         }
+    }
 
-        private void LoginBtn_Click(object? sender, RoutedEventArgs e)
+    private void LoginBtn_Click(object? sender, RoutedEventArgs e)
+    {
+        if (this.VisualRoot is MainWindow mainWindow)
         {
-            LoginSuccess?.Invoke(this, EventArgs.Empty);
+            mainWindow.MasukKeDashboard();
         }
     }
 }

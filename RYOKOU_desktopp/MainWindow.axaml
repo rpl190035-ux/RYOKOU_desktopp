@@ -7,7 +7,7 @@
 
     <Grid>
         <!-- HALAMAN LOGIN (Tampil Pertama Kali) -->
-        <views:LoginView x:Name="LoginScreen" IsVisible="True" LoginSuccess="OnLoginSuccess"/>
+       <views:LoginView x:Name="LoginScreen" IsVisible="True"/>
 
         <!-- LAYOUT UTAMA ADMIN (Muncul Setelah Login) -->
         <Grid x:Name="AdminLayout" IsVisible="False" ColumnDefinitions="240, *">
