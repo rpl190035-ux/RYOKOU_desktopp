@@ -16,10 +16,12 @@
 
         <!-- Panel Kanan Form Login -->
         <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="340" Spacing="15">
-            <!-- Logo -->
-            <Border Width="90" Height="90" Background="#0C3B40" CornerRadius="45" HorizontalAlignment="Center" Margin="0,0,0,15">
-                <TextBlock Text="OTO RENT&#10;RYOKOU" Foreground="#E5C158" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
+           <!-- Logo -->
+        <Image Source="avares://RYOKOU_desktopp/Assets/logo.png" 
+       Width="90" 
+       Height="90" 
+       HorizontalAlignment="Center" 
+       Margin="0,0,0,10"/>
 
             <TextBlock Text="Masuk Admin" FontSize="20" FontWeight="Bold" Foreground="#111827"/>
             <TextBlock Text="Silahkan Masuk Ke Akun Admin/Owner Rental anda." FontSize="12" Foreground="#6B7280" TextWrapping="Wrap" Margin="0,-10,0,10"/>
