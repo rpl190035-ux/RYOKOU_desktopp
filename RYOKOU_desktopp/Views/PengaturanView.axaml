@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="RYOKOU_desktopp.Views.PengaturanView">
+    <ScrollViewer Padding="25">
+        <StackPanel Spacing="20">
+            <StackPanel>
+                <TextBlock Text="Beranda / pengaturan" FontSize="11" Foreground="Gray"/>
+                <TextBlock Text="Pengaturan" FontSize="24" FontWeight="Bold"/>
+                <TextBlock Text="Atur profil usaha, tarif sewa, metode pembayaran, notifikasi, dan keamanan akun admin." FontSize="12" Foreground="Gray"/>
+            </StackPanel>
+
+            <!-- Tombol Tab Notifikasi & Pembayaran -->
+            <Grid ColumnDefinitions="*,*">
+                <Button Grid.Column="0" x:Name="TabNotifBtn" Content="Notifikasi" Background="Transparent" FontWeight="Bold" FontSize="15" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" BorderBrush="#0C3B40" BorderThickness="0,0,0,3" Padding="10" Click="SwitchToNotif_Click"/>
+                <Button Grid.Column="1" x:Name="TabBayarBtn" Content="Pembayaran" Background="Transparent" Foreground="Gray" FontSize="15" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" BorderThickness="0" Padding="10" Click="SwitchToBayar_Click"/>
+            </Grid>
+
+            <!-- KONTEN TAB 1: NOTIFIKASI -->
+            <StackPanel x:Name="PanelNotifikasi" Spacing="15" IsVisible="True">
+                <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="18">
+                        <TextBlock Text="Pemberitahuan Untuk Admin" FontWeight="Bold" FontSize="16" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- KONTEN TAB 2: PEMBAYARAN -->
+            <StackPanel x:Name="PanelPembayaran" Spacing="15" IsVisible="False" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

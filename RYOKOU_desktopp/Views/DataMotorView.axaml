@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RYOKOU_desktopp.Views.DataMotorView">
+    <Grid>
+        <!-- HALAMAN UTAMA DATA MOTOR -->
+        <ScrollViewer Padding="25">
+            <StackPanel Spacing="20">
+                <DockPanel>
+                    <TextBlock Text="Data Motor" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button DockPanel.Dock="Right" Content="+ Tambah Motor" Background="#0C3B40" Foreground="White" 
+                            FontWeight="SemiBold" Padding="16,10" CornerRadius="8" Click="ShowModal_Click"/>
+                </DockPanel>
+
+                <Border Background="White" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="15">
+                        <!-- Filter & Search -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                            <TextBox Watermark="🔍 Pencaharian..." Width="220"/>
+                            <ComboBox PlaceholderText="Filter" Width="120">
+                                <ComboBoxItem Content="Semua"/>
+                                <ComboBoxItem Content="Tersedia"/>
+                                <ComboBoxItem Content="Disewa"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Header Tabel -->
+                        <Grid ColumnDefinitions="1*, 1.5*, 1*, 1.2*, 1*, 1.2*, 1*" Background="#E5E7EB" Margin="12">
+                            <TextBlock Grid.Column="0" Text="Motor" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="1" Text="Type" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="2" Text="Tahun" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="3" Text="Plat" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="4" Text="Harga" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="5" Text="Status" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="6" Text="Aktivitas" FontWeight="Bold"/>
+                        </Grid>
+
+                        <!-- Baris 1 -->
+                        <Grid ColumnDefinitions="1*, 1.5*, 1*, 1.2*, 1*, 1.2*, 1*" Margin="12">
+                            <TextBlock Grid.Column="0" Text="Honda"/>
+                            <TextBlock Grid.Column="1" Text="Beat Deluxe"/>
+                            <TextBlock Grid.Column="2" Text="2022"/>
+                            <TextBlock Grid.Column="3" Text="N 1234 xxx"/>
+                            <TextBlock Grid.Column="4" Text="80k"/>
+                            <Border Grid.Column="5" Background="#D1FAE5" CornerRadius="6" Padding="8,3" HorizontalAlignment="Left">
+                                <TextBlock Text="Tersedia" Foreground="#065F46" FontSize="12"/>
+                            </Border>
+                            <Button Grid.Column="6" Content="Detail" Padding="12,4" Background="White" BorderBrush="Gray" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <!-- Baris 2 -->
+                        <Grid ColumnDefinitions="1*, 1.5*, 1*, 1.2*, 1*, 1.2*, 1*" Margin="12">
+                            <TextBlock Grid.Column="0" Text="Honda"/>
+                            <TextBlock Grid.Column="1" Text="Scoopy Prestige"/>
+                            <TextBlock Grid.Column="2" Text="2023"/>
+                            <TextBlock Grid.Column="3" Text="N 1234 xxx"/>
+                            <TextBlock Grid.Column="4" Text="100k"/>
+                            <Border Grid.Column="5" Background="#DBEAFE" CornerRadius="6" Padding="8,3" HorizontalAlignment="Left">
+                                <TextBlock Text="Disewa" Foreground="#1E40AF" FontSize="12"/>
+                            </Border>
+                            <Button Grid.Column="6" Content="Detail" Padding="12,4" Background="White" BorderBrush="Gray" BorderThickness="1"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- MODAL OVERLAY POP-UP TAMBAH MOTOR (Muncul di Tengah Layar) -->
+        <Grid x:Name="AddMotorModal" Background="#80000000" IsVisible="False">
+            <Border Background="White" Width="620" Height="450" CornerRadius="12" Padding="25"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" BoxShadow="0 10 25 0 #50000000">
+                <Grid RowDefinitions="Auto, *, Auto">
+                    <!-- Header Modal -->
+                    <DockPanel Grid.Row="0" Margin="0,0,0,15">
+                        <TextBlock Text="tambah motor" FontSize="18" FontWeight="Bold"/>
+                        <Button DockPanel.Dock="Right" Content="✕" Background="Transparent" FontWeight="Bold" Click="HideModal_Click"/>
+                    </DockPanel>
+
+                    <!-- Isi Form Kiri & Kanan -->
+                    <Grid Grid.Row="1" ColumnDefinitions="1*, 1*" ColumnSpacing="25">
+                        <StackPanel Grid.Column="0" Spacing="10">
+                            <TextBlock Text="Model" FontWeight="SemiBold" FontSize="12"/>
+                            <TextBox Watermark="Beat Deluxe tahun 2026"/>
+                            
+                            <TextBlock Text="Plat" FontWeight="SemiBold" FontSize="12"/>
+                            <TextBox Watermark="B 1234 MG"/>
+                            
+                            <TextBlock Text="Harga" FontWeight="SemiBold" FontSize="12"/>
+                            <TextBox Watermark="86k"/>
+                            
+                            <TextBlock Text="Tahun" FontWeight="SemiBold" FontSize="12"/>
+                            <TextBox Watermark="Tahun Motor"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="15">
+                            <ComboBox SelectedIndex="0" HorizontalAlignment="Stretch">
+                                <ComboBoxItem Content="Tersedia"/>
+                                <ComboBoxItem Content="Disewa"/>
+                                <ComboBoxItem Content="Servis"/>
+                            </ComboBox>
+
+                            <Border BorderBrush="#9CA3AF" BorderThickness="1" CornerRadius="10" Height="160">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
+                                    <TextBlock Text="🖼️⬆️" FontSize="32" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Unggah Foto Motor" Foreground="#0C3B40" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Tombol Bawah -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="0,20,0,0">
+                        <Button Content="Batal" Background="#0C3B40" Foreground="White" Width="100" HorizontalContentAlignment="Center" Click="HideModal_Click"/>
+                        <Button Content="Simpan" Background="#0C3B40" Foreground="White" Width="100" HorizontalContentAlignment="Center" Click="HideModal_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

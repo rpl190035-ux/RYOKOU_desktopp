@@ -1,0 +1,64 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:RYOKOU_desktopp.Views"
+        x:Class="RYOKOU_desktopp.MainWindow"
+        Title="Rental Motor Ryokou"
+        Width="1366" Height="768" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <!-- HALAMAN LOGIN (Tampil Pertama Kali) -->
+        <views:LoginView x:Name="LoginScreen" IsVisible="True" LoginSuccess="OnLoginSuccess"/>
+
+        <!-- LAYOUT UTAMA ADMIN (Muncul Setelah Login) -->
+        <Grid x:Name="AdminLayout" IsVisible="False" ColumnDefinitions="240, *">
+            
+            <!-- SIDEBAR KIRI -->
+            <Border Background="#0C3B40" Grid.Column="0">
+                <DockPanel Margin="20">
+                    <!-- Logo -->
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,30">
+                        <Border Width="45" Height="45" Background="#164E54" CornerRadius="22" BorderBrush="#E5C158" BorderThickness="1.5">
+                            <TextBlock Text="OTO" Foreground="#E5C158" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="RYOKOU" Foreground="#E5C158" FontWeight="Bold" FontSize="15"/>
+                            <TextBlock Text="RENTAL MOTOR" Foreground="LightGray" FontSize="10"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Tombol Keluar di Bawah -->
+                    <Button DockPanel.Dock="Bottom" Content="➔ Keluar" Foreground="White" Background="Transparent" 
+                            HorizontalAlignment="Stretch" Click="Logout_Click" Padding="10"/>
+
+                    <!-- Menu Navigasi -->
+                    <StackPanel Spacing="8">
+                        <Button x:Name="BtnDashboard" Content="⊞  Dashboard" Background="White" Foreground="#0C3B40" FontWeight="Bold" HorizontalAlignment="Stretch" Padding="12" CornerRadius="6" Click="NavDashboard_Click"/>
+                        <Button x:Name="BtnDataMotor" Content="🏍️  Data Motor" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" Padding="12" CornerRadius="6" Click="NavDataMotor_Click"/>
+                        <Button x:Name="BtnTransaksi" Content="📋  Kelola Transaksi" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" Padding="12" CornerRadius="6" Click="NavTransaksi_Click"/>
+                        <Button x:Name="BtnPengaturan" Content="⚙️  Pengaturan" Background="Transparent" Foreground="White" HorizontalAlignment="Stretch" Padding="12" CornerRadius="6" Click="NavPengaturan_Click"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- KONTEN KANAN -->
+            <Grid Grid.Column="1" Background="#F4F6F8" RowDefinitions="70, *">
+                <!-- Header / Topbar Global -->
+                <Border Grid.Row="0" Background="White" Padding="25,0" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBox Grid.Column="0" Watermark="🔍 Pencaharian..." Width="350" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="8" Background="#F9FAFB"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+                            <TextBlock Text="🔔" FontSize="18" VerticalAlignment="Center"/>
+                            <StackPanel>
+                                <TextBlock Text="Rakha Favian" FontWeight="Bold" FontSize="13" Foreground="#111827"/>
+                                <TextBlock Text="Admin/Owner" FontSize="11" Foreground="#6B7280"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Area Ganti Halaman -->
+                <ContentControl x:Name="PageContent" Grid.Row="1"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

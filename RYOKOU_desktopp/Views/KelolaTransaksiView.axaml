@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RYOKOU_desktopp.Views.KelolaTransaksiView">
+    <Grid>
+        <ScrollViewer Padding="25">
+            <StackPanel Spacing="20">
+                <DockPanel>
+                    <TextBlock Text="Kelola Transaksi" FontSize="24" FontWeight="Bold"/>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10">
+                        <Button Content="+ Transaksi Baru" Background="#0C3B40" Foreground="White" Padding="12,8" CornerRadius="6"/>
+                        <Button Content="+ Transaksi Walk-In" Background="White" BorderBrush="#0C3B40" BorderThickness="1" Padding="12,8" CornerRadius="6"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- 4 Kartu Ringkasan -->
+                <UniformGrid Columns="4" ColumnSpacing="15">
+                    <Border Background="#0C3B40" CornerRadius="8" Padding="15">
+                        <StackPanel><TextBlock Text="Total Transaksi" Foreground="White" FontSize="12"/><TextBlock Text="10" Foreground="White" FontSize="22" FontWeight="Bold"/></StackPanel>
+                    </Border>
+                    <Border Background="#0C3B40" CornerRadius="8" Padding="15">
+                        <StackPanel><TextBlock Text="Disewa" Foreground="White" FontSize="12"/><TextBlock Text="7" Foreground="White" FontSize="22" FontWeight="Bold"/></StackPanel>
+                    </Border>
+                    <Border Background="#0C3B40" CornerRadius="8" Padding="15">
+                        <StackPanel><TextBlock Text="Selesai" Foreground="White" FontSize="12"/><TextBlock Text="2" Foreground="White" FontSize="22" FontWeight="Bold"/></StackPanel>
+                    </Border>
+                    <Border Background="#0C3B40" CornerRadius="8" Padding="15">
+                        <StackPanel><TextBlock Text="Dibatalkan" Foreground="White" FontSize="12"/><TextBlock Text="1" Foreground="White" FontSize="22" FontWeight="Bold"/></StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Tabel Transaksi -->
+                <Border Background="White" CornerRadius="10" Padding="15">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="1*, 1.5*, 1.5*, 1.5*, 1*, 1*, 1*, 100" Background="#E5E7EB" Margin="10">
+                            <TextBlock Grid.Column="0" Text="ID" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="1" Text="Nama Pelanggan" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="2" Text="Motor" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="3" Text="Waktu Sewa" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="4" Text="Total" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="5" Text="Pembayaran" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="6" Text="Status" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="7" Text="Aksi" FontWeight="Bold" FontSize="12"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="1*, 1.5*, 1.5*, 1.5*, 1*, 1*, 1*, 100" Margin="10">
+                            <TextBlock Grid.Column="0" Text="TRX-002" FontSize="12"/>
+                            <TextBlock Grid.Column="1" Text="Tito Nanda" FontSize="12"/>
+                            <TextBlock Grid.Column="2" Text="Honda Beat Deluxe" FontSize="12"/>
+                            <TextBlock Grid.Column="3" Text="20 Nov - 22 Nov" FontSize="12"/>
+                            <TextBlock Grid.Column="4" Text="Rp 300.000" FontSize="12"/>
+                            <TextBlock Grid.Column="5" Text="Lunas" FontSize="12"/>
+                            <Border Grid.Column="6" Background="#F3E8FF" CornerRadius="6" Padding="6,2" HorizontalAlignment="Left"><TextBlock Text="Menunggu Verifikasi" Foreground="#6B21A8" FontSize="10"/></Border>
+                            <Button Grid.Column="7" Content="verifikasi" Background="#0C3B40" Foreground="White" FontSize="11" Padding="10,4" CornerRadius="6" Click="OpenVerifyModal_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- POP-UP MODAL VERIFIKASI TRANSAKSI -->
+        <Grid x:Name="VerifyModal" Background="#80000000" IsVisible="False">
+            <Border Background="White" Width="820" Height="520" CornerRadius="12" Padding="25" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid RowDefinitions="Auto, *, Auto">
+                    <DockPanel Grid.Row="0" Margin="0,0,0,15">
+                        <TextBlock Text="Detail &amp; Verifikasi Transaksi" FontSize="18" FontWeight="Bold"/>
+                        <Button DockPanel.Dock="Right" Content="✕" Background="Transparent" Click="CloseVerifyModal_Click"/>
+                    </DockPanel>
+
+                    <Grid Grid.Row="1" ColumnDefinitions="1.2*, 1*" ColumnSpacing="25">
+                        <!-- Kiri: Dokumen Unggahan -->
+                        <StackPanel Grid.Column="0" Spacing="10">
+                            <TextBlock Text="Dokumen yang diunggah pelanggan" FontWeight="Bold" FontSize="13"/>
+                            <UniformGrid Columns="2" RowSpacing="10" ColumnSpacing="10">
+                                <Border Background="#E5E7EB" Height="110" CornerRadius="8"><TextBlock Text="📷 FOTO KTP" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Background="#E5E7EB" Height="110" CornerRadius="8"><TextBlock Text="📷 FOTO SIM C" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Background="#E5E7EB" Height="110" CornerRadius="8"><TextBlock Text="📷 SELFIE DENGAN KTP" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                            </UniformGrid>
+                        </StackPanel>
+
+                        <!-- Kanan: Data Pemesan & Checklist -->
+                        <StackPanel Grid.Column="1" Spacing="8">
+                            <TextBlock Text="DATA PEMESAN" FontWeight="Bold" FontSize="13"/>
+                            <TextBlock Text="Nama: Tito Nanda" FontSize="12"/>
+                            <TextBlock Text="NIK: 0102030405060708091" FontSize="12"/>
+                            <TextBlock Text="Motor: BEAT Deluxe (2 Hari)" FontSize="12"/>
+                            <TextBlock Text="Total Sewa: Rp 300.000" FontWeight="Bold" FontSize="12"/>
+
+                            <Separator Margin="0,8"/>
+                            <TextBlock Text="Checklist Verifikasi" FontWeight="Bold" FontSize="13"/>
+                            <CheckBox Content="Foto KTP jelas dan terbaca" FontSize="12"/>
+                            <CheckBox Content="Nama di KTP sesuai data pemesan" FontSize="12"/>
+                            <CheckBox Content="SIM C masih berlaku" FontSize="12"/>
+                            <CheckBox Content="Wajah pada selfie cocok dengan KTP" FontSize="12"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                        <Button Content="Tolak" Background="#DC2626" Foreground="White" Padding="15,8" Click="CloseVerifyModal_Click"/>
+                        <Button Content="Setujui Verifikasi" Background="#0C3B40" Foreground="White" Padding="15,8" Click="CloseVerifyModal_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

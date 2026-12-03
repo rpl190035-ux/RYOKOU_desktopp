@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RYOKOU_desktopp.Views.LoginView">
+    <Grid ColumnDefinitions="1.3*, 1*" Background="White">
+        <!-- Panel Kiri Gelap -->
+        <Border Grid.Column="0" Background="#0C3B40" CornerRadius="0,40,40,0" Padding="60">
+            <StackPanel VerticalAlignment="Center" Spacing="15">
+                <TextBlock Text="Selamat Datang" Foreground="White" FontSize="28" FontWeight="Bold" Margin="0,0,0,40"/>
+                <TextBlock Text="Rental Motor" Foreground="White" FontSize="48" FontWeight="Bold"/>
+                <TextBlock Text="Ryokou" Foreground="#E5C158" FontSize="48" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Panel Kanan Form Login -->
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="340" Spacing="15">
+            <!-- Logo -->
+            <Border Width="90" Height="90" Background="#0C3B40" CornerRadius="45" HorizontalAlignment="Center" Margin="0,0,0,15">
+                <TextBlock Text="OTO RENT&#10;RYOKOU" Foreground="#E5C158" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <TextBlock Text="Masuk Admin" FontSize="20" FontWeight="Bold" Foreground="#111827"/>
+            <TextBlock Text="Silahkan Masuk Ke Akun Admin/Owner Rental anda." FontSize="12" Foreground="#6B7280" TextWrapping="Wrap" Margin="0,-10,0,10"/>
+
+            <TextBox Watermark="Masukkan Email" Padding="12" CornerRadius="8"/>
+            <TextBox x:Name="TxtPassword" Watermark="Masukkan sandi" PasswordChar="•" Padding="12" CornerRadius="8"/>
+            
+            <CheckBox Content="tampilkan sandi" FontSize="12" Foreground="#4B5563" IsCheckedChanged="ShowPass_Changed"/>
+
+            <Button Content="LOGIN SEKARANG" Background="Black" Foreground="White" FontWeight="Bold" 
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="14" CornerRadius="8" Margin="0,15,0,0"
+                    Click="LoginBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
